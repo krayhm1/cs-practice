@@ -27,9 +27,9 @@ def csv_to_records(text: str) -> list[dict]:
 
 
 def _to_value(text: str):
-    if text in ('true', 'yes'):
+    if text.lower() in ('true', 'yes'):
         return True
-    if text in ('false', 'no'):
+    if text.lower() in ('false', 'no'):
         return False
 
     try:
@@ -38,7 +38,7 @@ def _to_value(text: str):
         pass
 
     try:
-        return float(text)
+        return float(text.replace(',', '.'))
     except ValueError:
         pass
 
