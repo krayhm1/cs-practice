@@ -26,25 +26,6 @@ def csv_to_records(text: str) -> list[dict]:
     return records
 
 
-def _to_value(text: str):
-    if text.lower() in ('true', 'yes'):
-        return True
-    if text.lower() in ('false', 'no'):
-        return False
-
-    try:
-        return int(text)
-    except ValueError:
-        pass
-
-    try:
-        return float(text.replace(',', '.'))
-    except ValueError:
-        pass
-
-    return text
-
-
 def parse_settings(lines: list[str]) -> dict:
     result = {}
     list_key = None
@@ -55,22 +36,46 @@ def parse_settings(lines: list[str]) -> dict:
             continue
 
         if line.startswith('- '):
-            value = line[2:].strip()
+            val = line[2:].strip()
             if list_key is not None:
-                result[list_key].append(_to_value(value))
+                if val == 'true' or val == 'yes':
+                    val = True
+                elif val == 'false' or val == 'no':
+                    val = False
+                else:
+                    try:
+                        val = int(val)
+                    except ValueError:
+                        try:
+                            val = float(val)
+                        except ValueError:
+                            pass
+                result[list_key].append(val)
             continue
 
         if ':' in line:
-            key, _, value = line.partition(':')
+            key, _, val = line.partition(':')
             key = key.strip()
-            value = value.strip()
+            val = val.strip()
 
-            if value == '':
+            if val == '':
                 result[key] = []
                 list_key = key
             else:
-                result[key] = _to_value(value)
                 list_key = None
+                if val == 'true' or val == 'yes':
+                    val = True
+                elif val == 'false' or val == 'no':
+                    val = False
+                else:
+                    try:
+                        val = int(val)
+                    except ValueError:
+                        try:
+                            val = float(val)
+                        except ValueError:
+                            pass
+                result[key] = val
 
     return result
 
