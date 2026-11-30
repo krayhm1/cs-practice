@@ -27,9 +27,9 @@ def csv_to_records(text: str) -> list[dict]:
 
 
 def _to_value(text: str):
-    if text == 'true' or text == 'yes':
+    if text in ('true', 'yes'):
         return True
-    if text == 'false' or text == 'no':
+    if text in ('false', 'no'):
         return False
 
     try:
@@ -39,11 +39,6 @@ def _to_value(text: str):
 
     try:
         return float(text)
-    except ValueError:
-        pass
-
-    try:
-        return float(text.replace(',', '.'))
     except ValueError:
         pass
 
@@ -78,7 +73,6 @@ def parse_settings(lines: list[str]) -> dict:
                 list_key = None
 
     return result
-
 
 
 def merge_by_key(rows: list[dict], extra: dict, key: str = 'id') -> list[dict]:
