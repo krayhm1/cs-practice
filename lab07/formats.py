@@ -47,7 +47,7 @@ def parse_settings(lines: list[str]) -> dict:
                         val = int(val)
                     except ValueError:
                         try:
-                            val = float(val)
+                            val = float(val.replace(',', '.'))
                         except ValueError:
                             pass
                 result[list_key].append(val)
@@ -72,7 +72,7 @@ def parse_settings(lines: list[str]) -> dict:
                         val = int(val)
                     except ValueError:
                         try:
-                            val = float(val)
+                            val = float(val.replace(',', '.'))
                         except ValueError:
                             pass
                 result[key] = val
