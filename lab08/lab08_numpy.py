@@ -91,3 +91,5 @@ transposed = table.T
 print("Форма numbers:", numbers.shape)
 print("Форма table:", table.shape)
 print("Форма transposed:", transposed.shape)
+# reshape(3, 4) работает, так как 3 на 4 = 12
+# reshape(5, 3) вызовет ошибку, потому что 5 на 3 != 12.
