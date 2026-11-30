@@ -80,6 +80,7 @@ def parse_settings(lines: list[str]) -> dict:
     return result
 
 
+
 def merge_by_key(rows: list[dict], extra: dict, key: str = 'id') -> list[dict]:
     merged_rows = []
 
