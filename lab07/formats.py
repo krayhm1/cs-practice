@@ -42,6 +42,11 @@ def _to_value(text: str):
     except ValueError:
         pass
 
+    try:
+        return float(text.replace(',', '.'))
+    except ValueError:
+        pass
+
     return text
 
 
